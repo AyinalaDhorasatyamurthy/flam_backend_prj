@@ -492,13 +492,15 @@ python -m queuectl.cli api --port 8001
 
 Once the server is running, you can access these interactive documentation pages:
 
-1. **ReDoc Documentation** (User-friendly):  
+1. **ReDoc Documentation** (User-friendly):
+   <img width="1898" height="879" alt="image" src="https://github.com/user-attachments/assets/4627c6df-010e-4abd-9804-82802ed95928" />
+
    [http://localhost:8001/redoc](http://localhost:8001/redoc)
    - Clean, responsive documentation
    - Easy-to-read format
    - All endpoints with detailed descriptions
 
-2. **Swagger UI** (Interactive):  
+3. **Swagger UI** (Interactive):  
    [http://localhost:8001/docs](http://localhost:8001/docs)
    - Try out API endpoints directly in the browser
    - See request/response schemas
