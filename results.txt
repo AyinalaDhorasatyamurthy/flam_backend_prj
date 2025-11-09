@@ -1,0 +1,473 @@
+PS C:\Users\ASUS\OneDrive\Documents\flam_prj> python tests/run_all_tests.py
+QueueCTL Test Runner
+===================
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 2
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 2
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 2
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 2
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST: Running Test: Basic Job Completion
+==================================================
+Job 'test-1-623ae402' enqueued successfully
+  Command: echo Test 1 - Success
+  State: pending
+  Max retries: 2
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+test-1-623ae402      completed    0/2         echo Test 1 - Success     
+
+test-job-123         completed    0/3         echo 'Hello, QueueCTL!'   
+
+persist-05d481a2     completed    0/2         echo Persistence Test Job 
+Waiting for job to complete...
+Job should be completed now:
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+test-1-623ae402      completed    0/2         echo Test 1 - Success     
+
+test-job-123         completed    0/3         echo 'Hello, QueueCTL!'   
+
+persist-05d481a2     completed    0/2         echo Persistence Test Job 
+test-1-623ae402      completed    0/2         echo Test 1 - Success
+No active workers
+[PASSED] Basic Job Completion
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 3
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 3
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 3
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 3
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST: Running Test: Failed Job Retry and DLQ
+==================================================
+Configuration updated: max_retries = 2
+Job 'test-2-fail-623ae402' enqueued successfully
+  Command: exit 1
+  State: pending
+  Max retries: 2
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+test-2-fail-623ae402 dead         2/2         exit 1                    
+
+test-1-623ae402      completed    0/2         echo Test 1 - Success     
+
+test-job-123         completed    0/3         echo 'Hello, QueueCTL!'   
+
+persist-05d481a2     completed    0/2         echo Persistence Test Job 
+test-2-fail-623ae402 dead         2/2         exit 1
+Job ID: test-2-fail-623ae402
+No active workers
+[PASSED] Failed Job Retry and DLQ
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 3
+  Failed: 0
+  Dead: 1
+
+Total Jobs: 4
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 3
+  Failed: 0
+  Dead: 1
+
+Total Jobs: 4
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST: Running Test: Multiple Workers
+==================================================
+Job 'multi-1-623ae402' enqueued successfully
+  Command: echo Multi 1
+  State: pending
+  Max retries: 2
+Job 'multi-2-623ae402' enqueued successfully
+  Command: echo Multi 2
+  State: pending
+  Max retries: 2
+Job 'multi-3-623ae402' enqueued successfully
+  Command: echo Multi 3
+  State: pending
+  Max retries: 2
+[WARNING] Command timed out after 10 seconds
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+multi-3-623ae402     completed    0/2         echo Multi 3              
+
+multi-2-623ae402     completed    0/2         echo Multi 2              
+
+multi-1-623ae402     completed    0/2         echo Multi 1              
+
+test-2-fail-623ae402 dead         2/2         exit 1                    
+
+test-1-623ae402      completed    0/2         echo Test 1 - Success     
+
+test-job-123         completed    0/3         echo 'Hello, QueueCTL!'   
+
+persist-05d481a2     completed    0/2         echo Persistence Test Job 
+multi-3-623ae402     completed    0/2         echo Multi 3              
+
+multi-2-623ae402     completed    0/2         echo Multi 2              
+
+multi-1-623ae402     completed    0/2         echo Multi 1
+No active workers
+[PASSED] Multiple Workers
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 6
+  Failed: 0
+  Dead: 1
+
+Total Jobs: 7
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 6
+  Failed: 0
+  Dead: 1
+
+Total Jobs: 7
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST: Running Test: Invalid Command
+==================================================
+Job 'invalid-623ae402' enqueued successfully
+  Command: fake_command_xyz
+  State: pending
+  Max retries: 2
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+invalid-623ae402     dead         2/2         fake_command_xyz          
+
+multi-3-623ae402     completed    0/2         echo Multi 3              
+
+multi-2-623ae402     completed    0/2         echo Multi 2              
+
+multi-1-623ae402     completed    0/2         echo Multi 1              
+
+test-2-fail-623ae402 dead         2/2         exit 1                    
+
+test-1-623ae402      completed    0/2         echo Test 1 - Success     
+
+test-job-123         completed    0/3         echo 'Hello, QueueCTL!'   
+
+persist-05d481a2     completed    0/2         echo Persistence Test Job 
+invalid-623ae402     dead         2/2         fake_command_xyz
+No active workers
+[PASSED] Invalid Command
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 6
+  Failed: 0
+  Dead: 2
+
+Total Jobs: 8
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 6
+  Failed: 0
+  Dead: 2
+
+Total Jobs: 8
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST: Running Test: Persistence Test
+==================================================
+[DEBUG] Ensuring no workers are running...
+No active workers
+INFO: No tasks running with the specified criteria.
+INFO: No tasks running with the specified criteria.
+Cleared data from table: jobs
+Database cleared successfully!
+[DEBUG] Enqueuing test job...
+Job 'persist-623ae402' enqueued successfully
+  Command: echo Persistence Test Job
+  State: pending
+  Max retries: 2
+[DEBUG] Checking job state immediately after enqueue:
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+persist-623ae402     completed    0/2         echo Persistence Test Job 
+persist-623ae402     completed    0/2         echo Persistence Test Job
+[DEBUG] Starting worker to process job...
+[DEBUG] Waiting for job to complete...
+[DEBUG] Final job state:
+ID                   State        Attempts   Command                    
+
+--------------------------------------------------------------------------------
+persist-623ae402     completed    0/2         echo Persistence Test Job 
+persist-623ae402     completed    0/2         echo Persistence Test Job
+persist-623ae402     completed    0/2         echo Persistence Test Job
+No active workers
+[PASSED] Persistence Test
+
+[INFO] ===== STARTING CLEANUP PROCESS =====
+
+[STEP 1/4] Attempting to stop workers gracefully...
+No active workers
+[STATUS] Graceful stop command executed
+
+[STEP 2/4] Checking for any remaining worker processes...
+[ACTION] Looking for python.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Python worker processes terminated
+
+[STEP 3/4] Checking for background worker processes (pythonw.exe)...    
+[ACTION] Looking for pythonw.exe processes with title 'queuectl worker'
+INFO: No tasks running with the specified criteria.
+[STATUS] Background worker processes terminated
+
+[STEP 4/4] Verifying all workers have been stopped...
+[STATUS] Current system status:
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 1
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 1
+
+[SUCCESS] Cleanup completed successfully!
+========================================
+INFO: No tasks running with the specified criteria.
+[INFO] Checking for background worker processes (pythonw.exe)...
+INFO: No tasks running with the specified criteria.
+[INFO] Verifying all workers have been stopped...
+QueueCTL Status
+==================================================
+Active Workers: 0
+
+Job Statistics:
+  Pending: 0
+  Processing: 0
+  Completed: 1
+  Failed: 0
+  Dead: 0
+
+Total Jobs: 1
+[INFO] Cleanup completed successfully!
+
+==================================================
+TEST SUMMARY
+==================================================
+Total tests: 5
+Passed: 5
+Failed: 0
+Duration: 301.58 seconds
+==================================================
+
+All tests passed successfully!

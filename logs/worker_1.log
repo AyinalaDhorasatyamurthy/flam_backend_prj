@@ -1,0 +1,3 @@
+=== Starting Worker 1 ===
+Worker 1 started and running...
+Worker 1 crashed: 'NoneType' object has no attribute 'is_set'

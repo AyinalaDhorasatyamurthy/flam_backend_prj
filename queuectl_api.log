@@ -1,0 +1,288 @@
+2025-11-09 21:46:58,421 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8001
+2025-11-09 21:47:06,894 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/?state=completed
+2025-11-09 21:47:06,896 - queuectl.api - INFO - Listing jobs with state=completed, limit=100
+2025-11-09 21:47:06,898 - queuectl.api - INFO - Retrieved 2 total jobs from storage
+2025-11-09 21:47:06,899 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 21:47:06,901 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 21:47:06,903 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 21:47:06,904 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 21:47:06,904 - queuectl.api - INFO - Returning 0 jobs after filtering
+2025-11-09 21:47:06,905 - queuectl.api - INFO - Response: 200
+2025-11-09 21:55:11,421 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 21:55:11,423 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 21:55:11,425 - queuectl.api - INFO - Retrieved 1 total jobs from storage
+2025-11-09 21:55:11,426 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 21:55:11,427 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 21:55:11,428 - queuectl.api - INFO - Returning 0 jobs after filtering
+2025-11-09 21:55:11,429 - queuectl.api - INFO - Response: 200
+2025-11-09 21:57:48,233 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8000
+2025-11-09 21:57:56,969 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 21:57:56,972 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 timeout=60 id='test-job-123'
+2025-11-09 21:57:56,972 - queuectl.api - ERROR - Error creating job: Job.__init__() got an unexpected keyword argument 'timeout'
+2025-11-09 21:57:56,975 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 136, in create_job
+    job = Job(
+        id=job_data.id,
+    ...<2 lines>...
+        timeout=job_data.timeout
+    )
+TypeError: Job.__init__() got an unexpected keyword argument 'timeout'
+
+2025-11-09 21:57:56,976 - queuectl.api - INFO - Response: 500
+2025-11-09 22:00:17,712 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:00:17,715 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 timeout=60 id='test-job-123'
+2025-11-09 22:00:17,715 - queuectl.api - ERROR - Error creating job: Job.__init__() got an unexpected keyword argument 'timeout'
+2025-11-09 22:00:17,716 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 136, in create_job
+    job = Job(
+        id=job_data.id,
+    ...<2 lines>...
+        timeout=job_data.timeout
+    )
+TypeError: Job.__init__() got an unexpected keyword argument 'timeout'
+
+2025-11-09 22:00:17,717 - queuectl.api - INFO - Response: 500
+2025-11-09 22:00:19,487 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:00:19,488 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 timeout=60 id='test-job-123'
+2025-11-09 22:00:19,489 - queuectl.api - ERROR - Error creating job: Job.__init__() got an unexpected keyword argument 'timeout'
+2025-11-09 22:00:19,491 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 136, in create_job
+    job = Job(
+        id=job_data.id,
+    ...<2 lines>...
+        timeout=job_data.timeout
+    )
+TypeError: Job.__init__() got an unexpected keyword argument 'timeout'
+
+2025-11-09 22:00:19,492 - queuectl.api - INFO - Response: 500
+2025-11-09 22:01:12,079 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8000
+2025-11-09 22:01:22,894 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:01:22,897 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 timeout=60 id='test-job-123'
+2025-11-09 22:01:22,923 - queuectl.api - INFO - Job created: test-job-123
+2025-11-09 22:01:22,926 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 22:01:22,928 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 22:01:22,930 - queuectl.api - ERROR - Error processing request: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+2025-11-09 22:01:22,947 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 72, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 125, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 111, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 413, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 254, in serialize_response
+    raise ResponseValidationError(
+        errors=_normalize_errors(errors), body=response_content
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+
+2025-11-09 22:02:03,101 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:02:03,104 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 timeout=60 id='test-job-123'
+2025-11-09 22:02:03,106 - queuectl.api - INFO - Job created: test-job-123
+2025-11-09 22:02:03,107 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 22:02:03,109 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 22:02:03,109 - queuectl.api - ERROR - Error processing request: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+2025-11-09 22:02:03,115 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 72, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 125, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 111, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 413, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 254, in serialize_response
+    raise ResponseValidationError(
+        errors=_normalize_errors(errors), body=response_content
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+
+2025-11-09 22:02:09,885 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8000
+2025-11-09 22:02:13,196 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:02:13,218 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 id='test-job-123'
+2025-11-09 22:02:13,221 - queuectl.api - INFO - Job created: test-job-123
+2025-11-09 22:02:13,222 - queuectl.api - ERROR - Error in job_to_response: 'str' object has no attribute 'name'
+2025-11-09 22:02:13,224 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 100, in job_to_response
+    state_str = job_state.name.lower() if job_state else 'unknown'
+                ^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'name'
+
+2025-11-09 22:02:13,226 - queuectl.api - ERROR - Error processing request: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+2025-11-09 22:02:13,237 - queuectl.api - ERROR - Traceback (most recent call last):
+  File "C:\Users\ASUS\OneDrive\Documents\flam_prj\queuectl\api.py", line 72, in log_requests
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 125, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 111, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 413, in app
+    content = await serialize_response(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\ASUS\AppData\Roaming\Python\Python313\site-packages\fastapi\routing.py", line 254, in serialize_response
+    raise ResponseValidationError(
+        errors=_normalize_errors(errors), body=response_content
+    )
+fastapi.exceptions.ResponseValidationError: 1 validation errors:
+  {'type': 'model_attributes_type', 'loc': ('response',), 'msg': 'Input should be a valid dictionary or object to extract fields from', 'input': None}
+
+
+2025-11-09 22:07:46,375 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8000
+2025-11-09 22:08:08,145 - queuectl.api - INFO - Request: POST http://localhost:8000/jobs/
+2025-11-09 22:08:08,150 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 id='test-job-123'
+2025-11-09 22:08:08,154 - queuectl.api - INFO - Job created: test-job-123
+2025-11-09 22:08:08,156 - queuectl.api - INFO - Response: 201
+2025-11-09 22:09:46,031 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8001
+2025-11-09 22:09:53,915 - queuectl.api - INFO - Request: GET http://localhost:8001/health
+2025-11-09 22:09:53,917 - queuectl.api - INFO - Response: 200
+2025-11-09 22:10:00,844 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 22:10:00,846 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 22:10:00,849 - queuectl.api - INFO - Retrieved 2 total jobs from storage
+2025-11-09 22:10:00,849 - queuectl.api - INFO - Returning 2 jobs after filtering
+2025-11-09 22:10:00,851 - queuectl.api - INFO - Response: 200
+2025-11-09 22:10:04,860 - queuectl.api - INFO - Request: GET http://localhost:8001/health
+2025-11-09 22:10:04,861 - queuectl.api - INFO - Response: 200
+2025-11-09 22:10:14,265 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 22:10:14,266 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 22:10:14,268 - queuectl.api - INFO - Retrieved 2 total jobs from storage
+2025-11-09 22:10:14,269 - queuectl.api - INFO - Returning 2 jobs after filtering
+2025-11-09 22:10:14,270 - queuectl.api - INFO - Response: 200
+2025-11-09 22:42:55,077 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 22:42:55,079 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 22:42:55,081 - queuectl.api - INFO - Retrieved 1 total jobs from storage
+2025-11-09 22:42:55,082 - queuectl.api - INFO - Returning 1 jobs after filtering
+2025-11-09 22:42:55,083 - queuectl.api - INFO - Response: 200
+2025-11-09 22:43:30,755 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 22:43:30,756 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 22:43:30,757 - queuectl.api - INFO - Retrieved 1 total jobs from storage
+2025-11-09 22:43:30,758 - queuectl.api - INFO - Returning 1 jobs after filtering
+2025-11-09 22:43:30,759 - queuectl.api - INFO - Response: 200
+2025-11-09 22:45:02,200 - queuectl.api - INFO - Starting QueueCTL API server on 0.0.0.0:8001
+2025-11-09 22:45:46,054 - queuectl.api - INFO - Request: POST http://localhost:8001/jobs/
+2025-11-09 22:45:46,057 - queuectl.api - INFO - Creating new job: command="echo 'Hello, QueueCTL!'" max_retries=3 id='test-job-123'
+2025-11-09 22:45:46,083 - queuectl.api - INFO - Job created: test-job-123
+2025-11-09 22:45:46,085 - queuectl.api - INFO - Response: 201
+2025-11-09 22:46:13,902 - queuectl.api - INFO - Request: GET http://localhost:8001/jobs/
+2025-11-09 22:46:13,903 - queuectl.api - INFO - Listing jobs with state=None, limit=100
+2025-11-09 22:46:13,906 - queuectl.api - INFO - Retrieved 2 total jobs from storage
+2025-11-09 22:46:13,907 - queuectl.api - INFO - Returning 2 jobs after filtering
+2025-11-09 22:46:13,908 - queuectl.api - INFO - Response: 200
